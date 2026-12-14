@@ -33,7 +33,7 @@ for HOST in $PACE_HOSTS; do
 	HOST_COMMIT=$(ssh -o BatchMode=yes -o ConnectTimeout=10 "$HOST" \
 			sh <<-'REMOTE'
 				set -e
-				cd ~/pace && git pull > /dev/null
+				cd ~/pace && git pull > /dev/null 2>&1
 				COMMIT=$(git rev-parse HEAD)
 				[ "$COMMIT" = "$(git rev-parse '@{upstream}')" ] && printf %"s\n" "$COMMIT"
 			REMOTE
