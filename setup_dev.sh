@@ -39,7 +39,7 @@ else
 fi
 
 step '>> Verzeichnis ~/pace wird mit Virtual Environment eingerichtet...'
-PACE_DIR="$HOME/pace"
+PACE_DIR="$HOME/pace_github"
 mkdir -p "$PACE_DIR"
 python3 -m venv "$PACE_DIR"/.venv
 . "$PACE_DIR"/.venv/bin/activate
