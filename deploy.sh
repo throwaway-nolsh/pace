@@ -13,7 +13,7 @@ Alle weiteren Argumente werden als Kommando an \`mpirun\` übergeben."
 }
 
 case "$1" in
-	--no-run|-n) NORUN=1 && shift && return ;;
+	--no-run|-n) NORUN=1 && shift ;;
 	--help|-h) help && exit 0 ;;
 	'') printf "Programm zum ausführen oder ein Argument wird benötigt!\n" && help && exit 1 ;;
 	*) ;;
@@ -40,11 +40,11 @@ for HOST in $PACE_HOSTS; do
 	)
 	[ -z "$HOST_COMMIT" ] && printf '✘ Fehler beim updaten der Repository!\n' && exit 1
 	if [ "$HOST_COMMIT" = "$EXPECTED_COMMIT" ]; then
-		printf '✔ Auf dem neuesten Stand\n'
+		printf '✔ Auf einem passenden Commit\n'
 		EXPECTED_COMMIT=$HOST_COMMIT
 	else
-		printf '✘ Nicht auf dem neuesten Stand!
-Hast du selbst "git pull" vergessen?'
+		printf '✘ Auf einem falschen Commit!
+Hast du selbst "git pull" vergessen?\n'
 		exit 1
 	fi
 done
@@ -54,5 +54,5 @@ done
 step '>> Alle Geräte sind auf dem neuesten Stand!
 >> Versuche jetzt, per mpirun den übergebenen Befehl auszuführen...'
 
-exec mpirun -mca btl_tcp_disable_family 6 --hostfile pace-hosts --prefix / --bind-to none "$@"
-# python 'pace/src/fractal/main.py'
+# exec mpirun -mca btl_tcp_disable_family 6 --hostfile pace-hosts --prefix / --bind-to none "$@"
+exec mpirun -mca btl_tcp_disable_family 6 --hostfile pace-hosts --prefix / --bind-to none python 'pace/src/fractal/main.py'

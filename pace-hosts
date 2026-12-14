@@ -1,0 +1,4 @@
+# vim:ft=conf
+localhost slots=1 # nur fürs anzeigen, rechnet selbst nicht
+pace-001
+pace-003
