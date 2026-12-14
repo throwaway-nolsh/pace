@@ -18,7 +18,7 @@ case "$1" in
 	'') printf "Programm zum ausführen oder ein Argument wird benötigt!\n" && help && exit 1 ;;
 esac
 
-step '>> Es wird geprüft, ob alle verbundenen Geräte auf dem neuesten Commit sind...'
+step '>> Alle Geräte der HOSTFILE werden auf den neuesten Commit gebracht...'
 
 PACE_DIR="$HOME/pace_github"
 IFCONFIG_PARSED="$(ifconfig 2> /dev/null | grep 'inet ' | grep -vE "127(.[0-9]+){3}" | sed "s/^ \+//" | cut -d\  -f2 | cut -d: -f2)"
